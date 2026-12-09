@@ -9,11 +9,6 @@ import (
 	"unicode/utf8"
 )
 
-// SmartBytes preserves text as a plain JSON string and encodes binary content
-// behind a "base64:" prefix. Keep this type in a self-contained source file:
-// capmodelgen copies the complete file into the capability SDK because its
-// json.Marshaler and json.Unmarshaler implementations are part of the wire
-// contract.
 type SmartBytes []byte
 
 func (sb SmartBytes) MarshalJSON() ([]byte, error) {
@@ -50,19 +45,15 @@ func (sb *SmartBytes) UnmarshalJSON(data []byte) error {
 }
 
 func needsEncoding(data []byte) bool {
-	// The prefix is reserved by UnmarshalJSON. Encoding literal text that starts
-	// with it prevents decode errors and silent changes during a round trip.
 	if bytes.HasPrefix(data, []byte("base64:")) || !utf8.Valid(data) {
 		return true
 	}
 
 	for _, c := range data {
-		// Control characters (except tab, CR, LF which JSON can handle with escaping)
 		if c < 32 && c != '\t' && c != '\n' && c != '\r' {
 			return true
 		}
 
-		// DEL character
 		if c == 127 {
 			return true
 		}

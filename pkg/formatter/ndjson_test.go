@@ -27,7 +27,6 @@ func TestNDJSONFormatter_SingleFinding(t *testing.T) {
 	})
 	require.NoError(t, err)
 
-	// Should be valid JSON
 	var decoded formatter.Finding
 	err = json.Unmarshal(buf.Bytes(), &decoded)
 	require.NoError(t, err)
@@ -53,7 +52,6 @@ func TestNDJSONFormatter_MultipleFindings(t *testing.T) {
 		require.NoError(t, err)
 	}
 
-	// Each line should be valid JSON
 	lines := strings.Split(strings.TrimSpace(buf.String()), "\n")
 	assert.Len(t, lines, 3)
 
@@ -73,7 +71,7 @@ func TestNDJSONFormatter_ContextCancellation(t *testing.T) {
 	require.NoError(t, err)
 
 	ctx, cancel := context.WithCancel(context.Background())
-	cancel() // Cancel immediately
+	cancel()
 
 	err = f.Format(ctx, formatter.Finding{ID: "test"})
 	assert.ErrorIs(t, err, context.Canceled)

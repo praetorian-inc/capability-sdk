@@ -12,7 +12,6 @@ import (
 )
 
 func TestFormatterInterface_Exists(t *testing.T) {
-	// This test verifies the interface compiles
 	var _ formatter.Formatter = (*mockFormatter)(nil)
 }
 
@@ -77,6 +76,5 @@ func TestNew_TerminalFormat(t *testing.T) {
 	require.NoError(t, err)
 	assert.NotNil(t, f)
 
-	// Verify it implements Formatter
 	var _ formatter.Formatter = f
 }

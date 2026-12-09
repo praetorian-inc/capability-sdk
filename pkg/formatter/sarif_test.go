@@ -45,7 +45,6 @@ func TestSARIFFormatter_ValidStructure(t *testing.T) {
 	err = f.Complete(context.Background(), formatter.Summary{TotalFindings: 1})
 	require.NoError(t, err)
 
-	// Parse and validate structure
 	var sarif map[string]any
 	err = json.Unmarshal(buf.Bytes(), &sarif)
 	require.NoError(t, err)
@@ -116,7 +115,6 @@ func TestSARIFFormatter_RuleDeduplication(t *testing.T) {
 	})
 	require.NoError(t, err)
 
-	// Add multiple findings with same rule
 	for i := 0; i < 3; i++ {
 		f.Format(context.Background(), formatter.Finding{
 			RuleID:   "same-rule",
@@ -136,7 +134,6 @@ func TestSARIFFormatter_RuleDeduplication(t *testing.T) {
 	driver := tool["driver"].(map[string]any)
 	rules := driver["rules"].([]any)
 
-	// Should only have 1 rule despite 3 results
 	assert.Len(t, rules, 1)
 
 	results := run["results"].([]any)

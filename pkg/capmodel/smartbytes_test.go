@@ -18,8 +18,6 @@ func TestSmartBytes_BinaryMarshalsWithBase64Prefix(t *testing.T) {
 	f := File{Name: "x.png", Bytes: []byte{0x89, 0x50, 0x4e, 0x47, 0x00, 0x01}}
 	b, err := json.Marshal(f)
 	require.NoError(t, err)
-	// Non-UTF-8/control bytes must be encoded behind the "base64:" prefix so the
-	// chariot side (model.File.Bytes SmartBytes) decodes them losslessly.
 	require.Equal(t, `{"name":"x.png","bytes":"base64:iVBORwAB"}`, string(b))
 }
 

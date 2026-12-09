@@ -66,7 +66,6 @@ func TestAggregator_ConcurrentSubmits(t *testing.T) {
 	err = agg.Close()
 	require.NoError(t, err)
 
-	// Count lines in output
 	lines := strings.Split(strings.TrimSpace(buf.String()), "\n")
 	assert.Len(t, lines, numGoroutines*findingsPerGoroutine)
 }
@@ -78,18 +77,14 @@ func TestAggregator_ContextCancellation(t *testing.T) {
 		Writer: &buf,
 	})
 
-	// Buffer size 1, fill it first
 	agg := formatter.NewAggregator(f, 1)
 
-	// Fill the buffer so next submit blocks
 	err := agg.Submit(context.Background(), formatter.Finding{ID: "fill"})
 	require.NoError(t, err)
 
-	// Create a cancelled context
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
 
-	// This should return context.Canceled because buffer is full and context is cancelled
 	err = agg.Submit(ctx, formatter.Finding{ID: "test"})
 	assert.ErrorIs(t, err, context.Canceled)
 

@@ -15,7 +15,7 @@ func TestTerminalFormatter_SingleFinding(t *testing.T) {
 	f, err := formatter.New(formatter.Config{
 		Format:  formatter.FormatTerminal,
 		Writer:  &buf,
-		Colored: false, // No colors for testable output
+		Colored: false,
 	})
 	require.NoError(t, err)
 

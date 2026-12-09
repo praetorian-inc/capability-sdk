@@ -10,8 +10,6 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// --- mock capability --------------------------------------------------------
-
 type domainScanner struct{}
 
 func (d *domainScanner) Name() string        { return "domain-scanner" }
@@ -36,10 +34,7 @@ func (d *domainScanner) Invoke(ctx capability.ExecutionContext, input capmodel.D
 	return out.Emit(capmodel.Asset{DNS: mode + "." + input.Domain, Name: mode + "." + input.Domain})
 }
 
-// compile-time check
 var _ capability.Capability[capmodel.Domain] = (*domainScanner)(nil)
-
-// --- tests ------------------------------------------------------------------
 
 func TestCapability_Invoke(t *testing.T) {
 	cap := &domainScanner{}
@@ -50,7 +45,6 @@ func TestCapability_Invoke(t *testing.T) {
 		return nil
 	})
 
-	// Parameters.GetString falls back to Default when Value is empty
 	ctx := capability.ExecutionContext{
 		Parameters: cap.Parameters(),
 	}
@@ -140,7 +134,6 @@ func TestCapability_ParameterFallsBackToDefault(t *testing.T) {
 		return nil
 	})
 
-	// Value is empty, so GetString("mode") should return Default
 	ctx := capability.ExecutionContext{
 		Parameters: capability.Parameters{
 			{Name: "mode", Default: "passive"},

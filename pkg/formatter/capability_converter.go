@@ -7,7 +7,6 @@ import (
 	"github.com/praetorian-inc/capability-sdk/pkg/capmodel"
 )
 
-// riskTargetHost extracts a host identifier from a Risk's polymorphic target.
 func riskTargetHost(target any) string {
 	switch t := target.(type) {
 	case capmodel.Asset:
@@ -23,9 +22,6 @@ func riskTargetHost(target any) string {
 	}
 }
 
-// FromModel converts a capmodel type emitted by a capability into a
-// formatter.Finding. The source parameter identifies the capability
-// that produced the model (e.g. "subdomain-scanner").
 func FromModel(source string, model any) Finding {
 	f := Finding{
 		Source:    source,

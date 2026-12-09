@@ -5,7 +5,6 @@ import (
 	"io"
 )
 
-// Format represents available output formats
 type Format string
 
 const (
@@ -16,18 +15,15 @@ const (
 	FormatSARIF    Format = "sarif"
 )
 
-// Config controls formatter behavior
 type Config struct {
-	Format    Format    // Required: output format
-	Writer    io.Writer // Required: where to write output
-	Colored   bool      // Optional: enable terminal colors (terminal only)
-	Pretty    bool      // Optional: indent JSON (json only)
-	MaxMemory int       // Optional: max findings in memory before disk spill (buffered only)
-	ToolInfo  ToolInfo  // Optional: tool metadata for headers
+	Format    Format
+	Writer    io.Writer
+	Colored   bool
+	Pretty    bool
+	MaxMemory int
+	ToolInfo  ToolInfo
 }
 
-// New creates a formatter based on config.
-// Returns error if format is unknown or config is invalid.
 func New(cfg Config) (Formatter, error) {
 	if cfg.Writer == nil {
 		return nil, fmt.Errorf("config.Writer is required")
@@ -35,7 +31,6 @@ func New(cfg Config) (Formatter, error) {
 
 	switch cfg.Format {
 	case FormatTerminal, "":
-		// Default to terminal if not specified
 		return newTerminalFormatter(cfg)
 	case FormatJSON:
 		return newJSONFormatter(cfg)
@@ -49,4 +44,3 @@ func New(cfg Config) (Formatter, error) {
 		return nil, fmt.Errorf("unknown format: %s", cfg.Format)
 	}
 }
-

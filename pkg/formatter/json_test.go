@@ -22,7 +22,6 @@ func TestJSONFormatter_EmptyFindings(t *testing.T) {
 	err = f.Complete(context.Background(), formatter.Summary{})
 	require.NoError(t, err)
 
-	// Should be empty array
 	var findings []formatter.Finding
 	err = json.Unmarshal(buf.Bytes(), &findings)
 	require.NoError(t, err)
@@ -74,7 +73,6 @@ func TestJSONFormatter_PrettyPrint(t *testing.T) {
 	err = f.Complete(context.Background(), formatter.Summary{})
 	require.NoError(t, err)
 
-	// Pretty print should have indentation
 	assert.Contains(t, buf.String(), "  ")
 }
 
@@ -86,7 +84,6 @@ func TestJSONFormatter_BufferedInterface(t *testing.T) {
 	})
 	require.NoError(t, err)
 
-	// Type assert to BufferedFormatter
 	bf, ok := f.(formatter.BufferedFormatter)
 	require.True(t, ok, "JSONFormatter should implement BufferedFormatter")
 

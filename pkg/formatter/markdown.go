@@ -6,7 +6,6 @@ import (
 	"text/template"
 )
 
-// MarkdownFormatter buffers findings and writes markdown report on Complete().
 type MarkdownFormatter struct {
 	w        io.Writer
 	toolInfo ToolInfo

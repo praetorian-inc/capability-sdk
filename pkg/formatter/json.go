@@ -6,8 +6,6 @@ import (
 	"io"
 )
 
-// JSONFormatter buffers findings and writes as JSON array on Complete().
-// Implements BufferedFormatter interface.
 type JSONFormatter struct {
 	w        io.Writer
 	pretty   bool
@@ -23,7 +21,7 @@ func newJSONFormatter(cfg Config) (Formatter, error) {
 }
 
 func (f *JSONFormatter) Initialize(ctx context.Context, info ToolInfo) error {
-	return nil // No initialization needed
+	return nil
 }
 
 func (f *JSONFormatter) Format(ctx context.Context, finding Finding) error {
@@ -48,12 +46,10 @@ func (f *JSONFormatter) Close() error {
 	return nil
 }
 
-// Len implements BufferedFormatter interface
 func (f *JSONFormatter) Len() int {
 	return len(f.findings)
 }
 
-// Reset implements BufferedFormatter interface
 func (f *JSONFormatter) Reset() {
 	f.findings = f.findings[:0]
 }

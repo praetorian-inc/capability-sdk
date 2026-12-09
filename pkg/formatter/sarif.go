@@ -6,7 +6,6 @@ import (
 	"io"
 )
 
-// SARIFFormatter buffers findings and writes SARIF 2.1.0 on Complete().
 type SARIFFormatter struct {
 	w        io.Writer
 	toolInfo ToolInfo
@@ -35,7 +34,6 @@ func (f *SARIFFormatter) Format(ctx context.Context, finding Finding) error {
 	default:
 	}
 
-	// Register rule if not seen
 	if _, exists := f.rules[finding.RuleID]; !exists {
 		f.rules[finding.RuleID] = f.findingToRule(finding)
 	}
@@ -107,7 +105,6 @@ func (f *SARIFFormatter) findingToResult(finding Finding) SARIFResult {
 		Message: SARIFMessage{Text: finding.Description},
 	}
 
-	// Add location if available
 	loc := finding.Location
 	if loc.FilePath != "" || loc.ResourceARN != "" {
 		sarifLoc := SARIFLocation{}

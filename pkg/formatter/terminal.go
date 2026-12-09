@@ -9,8 +9,6 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
-// TerminalFormatter writes findings to terminal with optional color styling.
-// Implements StreamingFormatter interface.
 type TerminalFormatter struct {
 	w      *bufio.Writer
 	stdout io.Writer
@@ -40,11 +38,11 @@ func newTerminalFormatter(cfg Config) (Formatter, error) {
 
 func (f *TerminalFormatter) initStyles() {
 	f.styles = terminalStyles{
-		critical: lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("196")), // Red
-		high:     lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("208")), // Orange
-		medium:   lipgloss.NewStyle().Foreground(lipgloss.Color("220")),            // Yellow
-		low:      lipgloss.NewStyle().Foreground(lipgloss.Color("33")),             // Blue
-		info:     lipgloss.NewStyle().Foreground(lipgloss.Color("245")),            // Gray
+		critical: lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("196")),
+		high:     lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("208")),
+		medium:   lipgloss.NewStyle().Foreground(lipgloss.Color("220")),
+		low:      lipgloss.NewStyle().Foreground(lipgloss.Color("33")),
+		info:     lipgloss.NewStyle().Foreground(lipgloss.Color("245")),
 	}
 }
 
@@ -72,7 +70,7 @@ func (f *TerminalFormatter) Format(ctx context.Context, finding Finding) error {
 	}
 	fmt.Fprintln(f.w)
 
-	return f.w.Flush() // Immediate visibility
+	return f.w.Flush()
 }
 
 func (f *TerminalFormatter) formatSeverity(s Severity) string {
@@ -106,7 +104,6 @@ func (f *TerminalFormatter) Close() error {
 	return f.w.Flush()
 }
 
-// Flush implements StreamingFormatter interface
 func (f *TerminalFormatter) Flush() error {
 	return f.w.Flush()
 }

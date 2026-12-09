@@ -70,15 +70,12 @@ func TestMarkdownFormatter_WithFindings(t *testing.T) {
 
 	output := buf.String()
 
-	// Check summary table
 	assert.Contains(t, output, "| High | 1 |")
 	assert.Contains(t, output, "| Medium | 1 |")
 	assert.Contains(t, output, "| **Total** | **2** |")
 
-	// Check findings table
 	assert.Contains(t, output, "| high | Public S3 Bucket |")
 
-	// Check details section
 	assert.Contains(t, output, "### Public S3 Bucket")
 	assert.Contains(t, output, "Bucket allows public access")
 	assert.Contains(t, output, "**Remediation:** Increase password complexity")

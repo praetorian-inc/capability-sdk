@@ -6,8 +6,6 @@ import (
 	"io"
 )
 
-// NDJSONFormatter writes findings as newline-delimited JSON (one JSON object per line).
-// Implements StreamingFormatter interface.
 type NDJSONFormatter struct {
 	w       io.Writer
 	encoder *json.Encoder
@@ -21,7 +19,7 @@ func newNDJSONFormatter(cfg Config) (Formatter, error) {
 }
 
 func (f *NDJSONFormatter) Initialize(ctx context.Context, info ToolInfo) error {
-	return nil // No initialization needed for NDJSON
+	return nil
 }
 
 func (f *NDJSONFormatter) Format(ctx context.Context, finding Finding) error {
@@ -30,18 +28,17 @@ func (f *NDJSONFormatter) Format(ctx context.Context, finding Finding) error {
 		return ctx.Err()
 	default:
 	}
-	return f.encoder.Encode(finding) // Automatically adds \n
+	return f.encoder.Encode(finding)
 }
 
 func (f *NDJSONFormatter) Complete(ctx context.Context, summary Summary) error {
-	return nil // No-op for streaming format
+	return nil
 }
 
 func (f *NDJSONFormatter) Close() error {
 	return f.Flush()
 }
 
-// Flush implements StreamingFormatter interface
 func (f *NDJSONFormatter) Flush() error {
 	if flusher, ok := f.w.(interface{ Flush() error }); ok {
 		return flusher.Flush()

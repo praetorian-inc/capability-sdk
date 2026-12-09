@@ -59,7 +59,6 @@ func TestTeeFormatter_MultipleFormatters(t *testing.T) {
 	err = tee.Format(context.Background(), finding)
 	require.NoError(t, err)
 
-	// Both buffers should have the finding
 	assert.Contains(t, buf1.String(), "multi-test")
 	assert.Contains(t, buf2.String(), "multi-test")
 }
@@ -91,11 +90,9 @@ func TestTeeFormatter_MixedFormats(t *testing.T) {
 	err = tee.Complete(context.Background(), formatter.Summary{TotalFindings: 1})
 	require.NoError(t, err)
 
-	// Terminal should have human-readable output
 	assert.Contains(t, termBuf.String(), "[high]")
 	assert.Contains(t, termBuf.String(), "Mixed Format Test")
 
-	// JSON should have valid JSON array
 	var findings []formatter.Finding
 	err = json.Unmarshal(jsonBuf.Bytes(), &findings)
 	require.NoError(t, err)
@@ -123,7 +120,6 @@ func TestTeeFormatter_Initialize(t *testing.T) {
 	})
 	require.NoError(t, err)
 
-	// Both should have initialization output
 	assert.Contains(t, buf1.String(), "TestTool")
 	assert.Contains(t, buf2.String(), "TestTool")
 }

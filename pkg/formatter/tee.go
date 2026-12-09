@@ -5,14 +5,10 @@ import (
 	"errors"
 )
 
-// TeeFormatter writes findings to multiple formatters simultaneously.
-// Useful for outputting to terminal and file at the same time.
 type TeeFormatter struct {
 	formatters []Formatter
 }
 
-// NewTee creates a formatter that writes to all provided formatters.
-// At least one formatter must be provided.
 func NewTee(formatters ...Formatter) (*TeeFormatter, error) {
 	if len(formatters) == 0 {
 		return nil, errors.New("at least one formatter required")
